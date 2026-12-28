@@ -1,0 +1,11 @@
+H OK. Closed components: 3 interior components: 4 edges (split at junctions): 12 congruence groups (sides,count): [(3, 1), (3, 1), (3, 2)]
+D OK. Closed components: 4 interior components: 8 edges (split at junctions): 28 congruence groups (sides,count): [(3, 1), (3, 4), (4, 2), (5, 1)]
+C OK. Closed components: 1 interior components: 17 edges (split at junctions): 56 congruence groups (sides,count): [(3, 1), (3, 1), (3, 1), (3, 2), (3, 2), (3, 6), (4, 1), (4, 1), (4, 2)]
+B OK. Closed components: 4 interior components: 8 edges (split at junctions): 34 congruence groups (sides,count): [(3, 1), (3, 2), (4, 1), (5, 1), (5, 1), (5, 1), (6, 1)]
+Both local exchange windows OK.
+Hexagon t = 1/1, both uniform phases OK.
+Hexagon t = 1/2, both uniform phases OK.
+Hexagon t = 1/3, both uniform phases OK.
+Hexagon t = 1/4, both uniform phases OK.
+Hexagon t = 1/5, both uniform phases OK.
+Hexagon t = 1/6, both uniform phases OK.

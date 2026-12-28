@@ -1,0 +1,8 @@
+OK  affine Hall obstruction on 1/3 < a <= 1/2 and isolated region on a > 1/2
+OK  affine obstruction on t/2 < a <= 1/3: 25 positions, <= 24 partners
+OK  lambda=-1+3*t   B=2   convex cells of Q=1035
+OK  lambda=1+0*t   B=2   convex cells of Q=607
+OK  lambda=0+2*t   B=2   convex cells of Q=1235
+OK  lambda=2-1*t   B=2   convex cells of Q=1297
+OK  lambda=1+1*t   B=2   convex cells of Q=2755
+OK  lambda=2+0*t   B=2   convex cells of Q=825

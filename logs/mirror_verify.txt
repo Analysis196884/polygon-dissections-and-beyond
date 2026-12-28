@@ -1,0 +1,7 @@
+type 0 parameters 4 [-83, 49, -89, 51] word lengths [(0, 321), (3, 113), (1, 272), (2, 67)]
+Exact disjoint positions: 1540 old/new triangles 770 773
+16-copy boundary OK. Mirror bits: 1 0 Nonzero unfolded coordinates: 0
+type 1 parameters 4 [85, -48, -82, 47] word lengths [(2, 42), (0, 57), (3, 177), (1, 242)]
+Exact disjoint positions: 1030 old/new triangles 515 518
+16-copy boundary OK. Mirror bits: 0 1 Nonzero unfolded coordinates: 0
+The two changes are mutually disjoint. All four combinations verified.

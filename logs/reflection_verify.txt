@@ -1,0 +1,8 @@
+Old prototype, enlarged band and both returns verified. 3736 main windows.
+Center 0 (85, -47, -41, 23)
+  Connector pair counts (including locator): 99 92 92
+Center 1 (27467, -15856, -10558, 6095)
+  Connector pair counts (including locator): 24993 24977 24984
+Center 2 (7299, -4212, -3176, 1833)
+  Connector pair counts (including locator): 7021 7001 6905
+All exact checks passed.

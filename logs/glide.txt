@@ -1,0 +1,3 @@
+PROVED by integer intervals: 94 cases, n=5 and 7..99
+Smallest certified interior breakpoint margin at n = 5 exceeds 0.050863
+Illustrations: numerical boundary checks passed.

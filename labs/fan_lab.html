@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换一块，拼成一圈 · 正多边形的全等切割</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#16393c;font:15px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:1280px;padding:24px 34px 40px}
+header,.bar,.buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding-bottom:17px;border-bottom:1px solid #afbfba;margin-bottom:19px}h1,h2,p{margin:0}h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:clamp(24px,3vw,37px);letter-spacing:1px}h2{font-size:17px}small,.hint{font-size:13px;color:#4c6565}.eyebrow{font-size:12px;color:#107468;font-weight:bold;letter-spacing:2px;margin-bottom:4px}
+button,select{font:inherit;font-weight:600;font-size:14px;color:inherit;background:white;border:1px solid #b5c9c3;border-radius:8px;padding:7px 11px;cursor:pointer;transition:background .12s}button.on,button.on:hover{background:#126c62;color:white;border-color:#126c62}button:hover{background:#e3f0e9}button:focus-visible,select:focus-visible{outline:3px solid #d98732}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(308px,1fr);gap:17px;align-items:start}
+.panel{background:#fffefa;border:1px solid #d6dfd7;border-radius:15px;padding:18px 21px}svg{display:block;width:100%;overflow:visible}#mainpic{height:min(64vh,640px);min-height:365px;max-height:670px}#proto{margin:8px 0 7px;background:#eff4ee;border-radius:10px}
+#mainpic use{cursor:pointer}#mainpic use:hover{stroke:#051619;stroke-width:.024}
+.divider{padding-top:13px;margin-top:14px;border-top:1px solid #d3dfd8}.soft{color:#507071}
+.controls{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.controls button{font-size:13px;padding:6px 9px}
+#grid{max-width:219px;margin:auto;touch-action:none;cursor:crosshair;user-select:none}#grid polygon:hover{stroke:#152f33;stroke-width:1.7}
+#states button{padding:4px 9px;font-size:14px;min-width:33px}#states{justify-content:center;margin:7px auto 7px;gap:5px}#states .on{box-shadow:0 0 0 2px white,0 0 0 4px #13393c}#editline{display:flex;justify-content:space-between;gap:5px;align-items:center;flex-wrap:wrap;font-size:13px;color:#466665} .pill{background:#e2f1ec;color:#105e56;border-radius:20px;padding:3px 9px;font-size:13px}
+.blue,.orange{font-weight:700;color:#196d72}.orange{color:#bc502e}.extra{margin-top:18px}summary{font-weight:bold;cursor:pointer}.extra p{margin:9px 0 0}.math{font:17px/1.65 Georgia,"Noto Serif CJK SC",serif;text-align:center;color:#176960;overflow-wrap:anywhere}.status{min-height:22px}
+@media(max-width:850px){main{padding:15px}.layout{grid-template-columns:1fr}.panel{padding:14px}#mainpic{height:auto;min-height:0;max-height:550px}#proto{height:140px}header{gap:12px}.bar{gap:8px}#grid{max-width:238px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">全等切割　/　2m → 3m</div><h1>一处挖补，整圈变形</h1></div><div class="buttons"><label for="size">选择边数</label><select id="size"></select><button id="reset">恢复九边原型</button></div></header>
+<div class="layout">
+<div class="panel">
+<div class="bar"><h2 id="title"></h2><span class="pill" id="dense"></span></div>
+<div class="controls" id="layers"><button data-layer="all" class="on">全部</button><button data-layer="rot">第一轮</button><button data-layer="shift">第二轮</button><button data-layer="focus">只突出一份</button></div>
+<svg id="mainpic" viewBox="-3.17 -3.17 6.34 6.34" aria-label="所有全等份的分布"></svg>
+<div class="bar status"><span class="hint" id="msg"></span><button id="clearSel">显示全部</button></div>
+<div class="hint divider" id="legend"></div>
+</div>
+<div class="panel">
+<div class="bar"><h2>取出一份</h2><span id="number" class="hint"></span></div>
+<svg id="proto" viewBox="-3.25 -1.28 4.52 2.56" aria-label="标准位置的原型"></svg>
+<h2 class="divider">自己画切口</h2>
+<div class="controls" id="modes"><button class="on" data-mode="one">整块三角形</button><button data-mode="many">连续换位</button></div>
+<div class="hint" id="explain"></div>
+<div class="buttons" id="states"></div>
+<svg id="grid" viewBox="-9 -8 234 200" aria-label="用于涂色的三角形网格"></svg>
+<div id="editline"><span id="rate"></span><div class="buttons"><button id="sample">试个图案</button><button id="empty">清空</button></div></div>
+</div></div>
+<details class="panel extra" open><summary>为什么每次涂色都能拼回去？</summary>
+<p>小格上的整数是这块图案要走的步数。正数表示逆时针，负数表示顺时针，零表示留在原处。上方编辑区把狭长三角形拉成了等边形，拼图按真实比例绘制。点击拼图中的任一块，可以追踪同一份的所有分支。</p>
+<p>设 ρ = exp(πi/m)，选 ε = ±1。把图案 E 和远处的配对图案 S<sub>ε</sub>E 同时绕原点转 ε 步。第一轮本来就用到了所有转角，第二轮则用到下面的恒等式。</p>
+<p class="math">S<sub>ε</sub>(z) = −1 − ρ<sup>−ε</sup> − z　，　ρ<sup>ε</sup>S<sub>ε</sub>(z) + 1 = −ρ<sup>ε</sup>(z + 1)</p>
+<p>因为 m 为奇数，右侧因子是 ρ 的偶次幂。第二轮同样只交换了覆盖位置。每走一步，都在凹六边形里另取一块配对图案。连续换位时把起始三角形缩至原边长的 sin(π/m) 倍，保证所有配对图案都放得下。</p>
+<p class="hint">所有分支一起平移和旋转。允许不连通。图形用浏览器浮点坐标渲染，严格证明和整数核验见配套笔记与脚本。</p>
+</details>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),N=9,ink='#173943',tau=Math.PI*2;
+let m=5,t=Math.PI/m,selected=-1,layer='all',mode='one',brush=-1,paint=false;
+const add=([x,y],[u,v])=>[x+u,y+v],scale=([x,y],k)=>[x*k,y*k],unit=k=>[Math.cos(k*t),Math.sin(k*t)];
+const rot=([x,y],k)=>{let [a,b]=unit(k);return [x*a-y*b,x*b+y*a]};
+const S=(z,k)=>add([-1,0],scale(add(unit(-k),z),-1));
+const pts=arr=>arr.map(p=>p.join(',')).join(' ');
+const labels=['#168779','#84c9bd','#42718c','#88b6d3','#4863a2','#83acc8','#224e70','#a4d7ca','#307b97','#b1d8c1','#307879','#76b6a8','#376897','#77aac4','#675790','#b1bad9','#443d76','#76a4a0','#377583','#afcbb8','#6372a8','#59acac','#274971','#92c5c9','#3d9074','#98cbb8'];
+const hot=['#c14632','#eea538','#d17137','#f3c054','#b64757','#f2af7b','#9a4442','#dd7853','#ed9364','#f7ca6a','#b66852','#cc7333','#ba5966'];
+const paintColor=k=>k===0?'#dfebe4':k<0?('hsl('+(175+Math.abs(k)*7)+' 60% '+(32+Math.abs(k)*4)+'%)'):('hsl('+(3+k*6)+' 75% '+(48+k*3)+'%)');
+const rank=k=>k>0?'+'+k:''+k;
+const cells=[];
+for(let i=0;i<N;i++)for(let j=0;j<N-i;j++){
+ cells.push({p:[[i,j],[i+1,j],[i,j+1]],k:0});
+ if(i+j<N-1)cells.push({p:[[i+1,j+1],[i,j+1],[i+1,j]],k:0});
+}
+function base(){
+ const a=unit(1),b=unit(-1);
+ return [[[-3,0],add([-1,0],scale(a,-2)),add([-1,0],scale(a,-1)),[-2,0],add([-1,0],scale(b,-1)),add([-2,0],scale(b,-1))],[[0,0],[1,0],a]];
+}
+// Cancel pairs of coincident intervals on each supporting line. Reassemble
+// closed paths modulo two, so partially shared edges leave no internal seams.
+function outline(polys){
+ const lines=new Map(), graph=new Map(), edges=[];
+ const key=p=>p.map(x=>Math.round(x*1e7)).join(',');
+ for(const poly of polys)poly.forEach((p,i)=>{
+  let q=poly[(i+1)%poly.length],u=add(q,scale(p,-1));u=scale(u,1/Math.hypot(...u));
+  if(u[0]<-1e-8||Math.abs(u[0])<1e-8&&u[1]<0)u=scale(u,-1);
+  const k=key([...u,u[0]*p[1]-u[1]*p[0]]);
+  if(!lines.has(k))lines.set(k,[]);
+  for(const a of [p,q])lines.get(k).push([u[0]*a[0]+u[1]*a[1],key(a)]);
+ });
+ for(const arr of lines.values()){
+  arr.sort((a,b)=>a[0]-b[0]);
+  for(let i=0;i<arr.length;i+=2){
+   let a=arr[i][1],b=arr[i+1][1];if(a===b)continue;
+   const e={a,b,used:false};edges.push(e);
+   for(const p of [a,b]){if(!graph.has(p))graph.set(p,[]);graph.get(p).push(e)}
+  }
+ }
+ const xy=k=>k.split(',').map(x=>Number(x)/1e7).join(' ');
+ let d='';
+ for(const e of edges){
+  if(e.used)continue;let at=e.a;d+='M'+xy(at);
+  do{const h=graph.get(at).find(a=>!a.used);if(!h)throw Error('未闭合的边界');
+   h.used=true;at=h.a===at?h.b:h.a;if(at!==e.a)d+='L'+xy(at);
+  }while(at!==e.a);d+='Z';
+ }
+ return d;
+}
+function path(){
+ const p=base(),r=(mode==='one'?1:Math.sin(t))/N;
+ for(const c of cells){
+  if(!c.k)continue;
+  let E=c.p.map(([x,y])=>scale(add([x,0],scale(unit(1),y)),r)),eps=Math.sign(c.k);
+  p.push(E);
+  for(let i=0;i<Math.abs(c.k);i++){
+   let Y=E.map(v=>S(v,eps));p.push(Y,Y.map(v=>rot(v,eps)));
+   E=E.map(v=>rot(v,eps));
+  }
+  p.push(E);
+ }
+ return outline(p);
+}
+const color=i=>i<2*m?labels[i]:hot[i-2*m];
+function show(){
+ const d=path(),R=Math.max(1.02,2*Math.sin(t)+.18);
+ el('proto').setAttribute('viewBox','-3.22 '+(-R)+' 4.55 '+(2*R));
+ el('proto').innerHTML='<g transform="scale(1 -1)"><path d="'+d+'" fill="'+color(selected<0?0:selected)+'" fill-rule="evenodd" stroke="'+ink+'" stroke-width=".015" stroke-linejoin="round"/></g>';
+ el('number').textContent=selected<0?'平移前的形状':'第 '+(1+selected)+' 份 · 还原到原位';
+ let h='<defs><path id="cut" d="'+d+'" fill-rule="evenodd"/></defs><g transform="scale(1 -1)" stroke="'+ink+'" stroke-linejoin="round" stroke-width=".011">';
+ const rim=r=>pts(Array.from({length:2*m},(_,j)=>scale(unit(j),r)));
+ h+='<polygon points="'+rim(3)+'" fill="#ecf1eb"/>';
+ for(const i of [...Array(3*m).keys()].sort((a,b)=>(a===selected)-(b===selected))){
+  let B=i>=2*m,j=B?2*(i-2*m):i;
+  if(layer==='rot'&&B||layer==='shift'&&!B)continue;
+  h+='<use data-i="'+i+'" href="#cut" transform="rotate('+(j*180/m)+') translate('+(B?1:0)+' 0)" fill="'+color(i)+'" opacity="'+(selected<0||selected===i?1:.15)+'" stroke-width="'+(i===selected?.023:.011)+'"/>';
+ }
+ el('mainpic').innerHTML=h+'<polygon points="'+rim(3)+'" fill="none" stroke-width=".019" pointer-events="none"/></g>';
+ el('msg').textContent=selected<0?'点选任意一块，查看同一份的所有分支。':('第 '+(selected+1)+' 份　'+(selected>=2*m?'先向右平移 1，再旋转 '+(2*(selected-2*m)):'绕中心旋转 '+selected)+' 步');
+ el('legend').innerHTML='<span class="blue">蓝绿色的 '+(2*m)+' 份</span> 填满中心和外圈。<span class="orange">橙红色的 '+m+' 份</span> 先平移，再隔一个扇区摆放，恰好填满中圈。每步为 '+(180/m).toFixed(2).replace(/\.00$/,'')+'°。';
+ el('rate').textContent='已改动 '+cells.filter(c=>c.k!==0).length+' / '+cells.length+' 格';
+ for(const b of el('layers').children)b.classList.toggle('on',b.dataset.layer===layer);
+}
+function buttons(){
+ const q=mode==='one'?1:Math.floor(m/2);
+ el('states').innerHTML=Array.from({length:2*q+1},(_,i)=>i-q).map(v=>'<button data-k="'+v+'" style="background:'+paintColor(v)+';color:'+(v===0?ink:'white')+'" class="'+(v===brush?'on':'')+'">'+rank(v)+'</button>').join('');
+}
+function grid(){
+ el('grid').innerHTML=cells.map((c,i)=>'<polygon data-c="'+i+'" points="'+pts(c.p.map(([x,y])=>[(x+y/2)*24,187-y*20.7846]))+'" fill="'+paintColor(c.k)+'" stroke="#fffefa" stroke-width="1.55" stroke-linejoin="round"/>').join('');
+}
+function update(){
+ t=Math.PI/m;selected=-1;layer='all';brush=mode==='one'?-1:Math.floor(m/2);
+ el('explain').textContent=mode==='one'?'选 −1 或 +1，拖动涂色。两种方向都能使用整块三角形。选 0 擦除。':'小三角形已放大。选步数再涂色，每一格都有 '+m+' 个位置。选 0 擦除。';
+ el('title').textContent='正 '+2*m+' 边形 · '+3*m+' 等分';
+ el('dense').textContent=m===3?'平移群为格子':'平移群稠密';
+ for(const b of el('modes').children)b.classList.toggle('on',b.dataset.mode===mode);
+ for(const c of cells)c.k=0;buttons();grid();show();
+}
+el('size').innerHTML=[3,5,7,9,11,13].map(j=>'<option value="'+j+'" '+(j===m?'selected':'')+'>'+2*j+' 边 → '+3*j+' 份</option>').join('');
+el('size').onchange=e=>{m=+e.target.value;update()};
+el('states').onclick=e=>{if(e.target.dataset.k!=null){brush=+e.target.dataset.k;buttons()}};
+el('layers').onclick=e=>{if(e.target.dataset.layer){layer=e.target.dataset.layer;selected=layer==='focus'?Math.max(0,selected):-1;show()}};
+el('modes').onclick=e=>{if(e.target.dataset.mode&&mode!==e.target.dataset.mode){mode=e.target.dataset.mode;update()}};
+el('mainpic').onclick=e=>{if(e.target.dataset.i!=null){let i=+e.target.dataset.i;selected=i===selected?-1:i;if(selected===-1&&layer==='focus')layer='all';show()}};
+el('clearSel').onclick=()=>{layer='all';selected=-1;show()};
+el('empty').onclick=()=>{cells.forEach(c=>c.k=0);grid();show()};
+el('reset').onclick=()=>{mode='one';update()};
+el('sample').onclick=()=>{
+ const q=mode==='one'?1:Math.floor(m/2);
+ for(const c of cells){const [x,y]=c.p.reduce((a,b)=>add(a,scale(b,1/3)),[0,0]);c.k=mode==='one'?(x+y<2.4?0:x>4.2?1:y>4.2?-1:0):Math.round(q*(x-y)/8)}
+ grid();show();
+};
+function apply(e){
+ let target=document.elementFromPoint(e.clientX,e.clientY);if(!target||target.dataset.c==null)return;
+ let c=cells[+target.dataset.c];if(c.k===brush)return;c.k=brush;target.setAttribute('fill',paintColor(brush));show();
+}
+el('grid').onpointerdown=e=>{paint=true;el('grid').setPointerCapture(e.pointerId);apply(e)};
+el('grid').onpointermove=e=>{if(paint)apply(e)};
+el('grid').onlostpointercapture=()=>paint=false;
+window.onpointerup=()=>paint=false;
+update();
+</script></body></html>

@@ -1,0 +1,33 @@
+d = 3 half-triangles: 6 edge upper bound: 7
+d = 15 half-triangles: 270 edge upper bound: 202
+d = 3 half-triangles: 12 edge upper bound: 9
+d = 9 half-triangles: 108 edge upper bound: 83
+Independent exchanges: 12
+Initial pairs: 28
+   14/15 2/15 angular, width 2, width 3: 0 0 0
+   12/13 2/13 angular, width 2, width 3: 0 0 0
+   10/11 2/11 angular, width 2, width 3: 0 0 0
+   8/9 2/9 angular, width 2, width 3: 0 0 0
+   7/8 1/4 angular, width 2, width 3: 0 0 0
+   1 1/8 angular, width 2, width 3: 0 0 0
+   6/7 2/7 angular, width 2, width 3: 0 0 0
+   1 1/7 angular, width 2, width 3: 0 0 0
+   5/6 1/3 angular, width 2, width 3: 0 0 0
+   1 1/6 angular, width 2, width 3: 0 0 0
+   4/5 2/5 angular, width 2, width 3: 0 0 0
+   1 1/5 angular, width 2, width 3: 0 0 0
+   3/4 1/2 angular, width 2, width 3: 0 0 0
+   1 1/4 angular, width 2, width 3: 20 0 0
+   1 2/7 angular, width 2, width 3: 0 0 0
+   1 1/3 angular, width 2, width 3: 24 0 0
+   1 2/5 angular, width 2, width 3: 0 0 0
+   1 2/3 angular, width 2, width 3: 6 2 2
+   2 1/4 angular, width 2, width 3: 0 0 0
+   2 2/7 angular, width 2, width 3: 0 0 0
+   2 1/3 angular, width 2, width 3: 0 0 0
+   2 2/5 angular, width 2, width 3: 0 0 0
+   2 1/2 angular, width 2, width 3: 1 0 0
+   2 2/3 angular, width 2, width 3: 2 2 0
+Even half-size, ratio 3/2, tested alphabets: 31
+Surviving ratios: ['3/2', '5/3', '3']
+All checks passed.

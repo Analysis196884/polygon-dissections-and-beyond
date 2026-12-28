@@ -1,0 +1,5 @@
+.README.md.swp
+*.swp
+__pycache__/
+*.pyc
+build.pdf

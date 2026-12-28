@@ -1,0 +1,2 @@
+lines=138, variables=3255, constraints=2568
+Exact certificate OK, 1039 convex cells in Q, B=2.

@@ -1,0 +1,22 @@
+OK  pentagon [-1, 3] 1299 cells
+OK  pentagon [-3, 6] 2366 cells
+OK  pentagon local exchange
+OK  pentagon [0, 2] 986 cells
+OK  pentagon [1, 0] 893 cells
+OK  pentagon [2, -1] 1490 cells
+OK  pentagon [2, -2] 793 cells
+OK  Hall 1 n = 5 step = 1 positions 14 partners <= 13
+OK  Hall 2 n = 5 step = 1 positions 9 partners <= 8
+OK  Hall 3 n = 5 step = 1 positions 5 partners <= 4
+OK  Hall 4 n = 5 step = 1 positions 2 partners <= 1
+OK  Hall 5 n = 7 step = 3 positions 20 partners <= 19
+OK  Hall 6 n = 7 step = 3 positions 12 partners <= 11
+OK  Hall 7 n = 7 step = 3 positions 5 partners <= 4
+OK  Hall 8 n = 7 step = 3 positions 4 partners <= 3
+OK  Hall 9 n = 9 step = 4 positions 26 partners <= 25
+OK  Hall 10 n = 9 step = 4 positions 6 partners <= 5
+OK  Hall 11 n = 9 step = 4 positions 4 partners <= 3
+OK  Hall 12 n = 5 step = 2 positions 8 partners <= 7
+OK  Hall 13 n = 5 step = 2 positions 22 partners <= 21
+OK  n = 7 local exchange inside reference cells [1208, 1207, 1206, 1209]
+OK  n = 9 local exchange inside reference cells [7182, 84976, 12870, 8288]

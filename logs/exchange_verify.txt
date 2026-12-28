@@ -1,0 +1,24 @@
+Both baseline tilings passed. Closed components of D and C: [4, 1]
+Bottom and top heights, in basis (1,sqrt(3)): (Fraction(4369353, 10000), Fraction(-315341, 1250)) (Fraction(109233741, 250000), Fraction(-126136303, 500000))
+Gate words (old-new pairs including the two locator edges): [103, 99, 109]
+Checks on both independent auxiliary systems passed.
+Root coordinates (1,sqrt(3)): (Fraction(507, 1250), Fraction(5611, 15000)) (Fraction(-78019, 1250), Fraction(1081063, 30000))
+Formal gate switches: 206 to 206, 208 to 208.
+First return bounds verified: 19 and 26.
+Direct boundary check passed for the complete band.
+Two branches: [476, 1392] disjoint folded parallelograms: 3736
+Height 2*10^(-6). Mod 2 vectors (1,zeta,zeta^2,zeta^3): (1, 1, 0, 1) (1, 1, 1, 0)
+Period | refined cells | exact doubled area (denominator 48^2)
+1 18 (Fraction(43776, 1), Fraction(-24960, 1))
+3 18 (Fraction(-13824, 1), Fraction(8064, 1))
+4 16 (Fraction(101376, 1), Fraction(-58368, 1))
+6 60 (Fraction(76032, 1), Fraction(-43776, 1))
+10 280 (Fraction(-345600, 1), Fraction(199680, 1))
+12 312 (Fraction(152064, 1), Fraction(-87552, 1))
+p = 1 : 9 cycles
+p = 3 : 3 cycles
+p = 4 : 2 cycles
+p = 6 : 5 cycles
+p = 10 : 14 cycles
+p = 12 : 13 cycles
+Nontrivial independent switches: 37

@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两种位置，三种比例 · 全等切割实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153c41;background:#f6f6f0;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1300px;margin:auto;padding:23px 32px}header,.flex,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.row{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #c7d4cc}h1,h2,h3,p{margin:0}h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:clamp(25px,3vw,34px)}.small,small{color:#496667;font-size:13px}
+h2{font-size:19px}h3{font-size:16px}button,select{font:600 14px/1.6 inherit;font-family:inherit;font-weight:600;font-size:14px;color:inherit;border:1px solid #bdcec8;cursor:pointer;border-radius:7px;background:white;padding:7px 12px}button.on{background:#116e65;color:white;border-color:#116e65}button:hover{box-shadow:0 0 0 2px #8bd0bb}button:focus-visible{outline:2px solid orange}
+section{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(329px,1fr);align-items:start;gap:18px;margin:20px 0}.card{background:#fffefa;border:1px solid #d4dfd9;border-radius:16px;padding:19px 21px}.over{font-size:12px;color:#037466;font-weight:bold;letter-spacing:2px}.tag{background:#e2f3ea;color:#166854;padding:4px 10px;border-radius:16px;font-size:13px}
+svg{width:100%;display:block}#mainview{max-height:69vh;margin:11px 0;min-height:355px}
+#mainview use{cursor:pointer}#mainview use:hover{stroke:#071125;stroke-width:.006}.proto{background:#edf2ec;border-radius:9px;margin:12px 0;display:grid;align-items:center;height:157px}#proto{height:150px}
+hr{border:0;border-top:1px solid #cedcd6;margin:16px 0}
+#control{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}#control button{padding:6px 0px;font-size:14px}#control button.on{background:#be5234;border-color:#be5234}#metric{font-size:13px;font-weight:600;color:#116559}.ref{font-size:17px;font-weight:700;color:#95622f}.explain{margin-top:8px;margin-bottom:9px;font-size:14px;color:#39575b}.foot{margin-top:10px}.bl{font-weight:600;color:#156b79}.or{font-weight:600;color:#bf5232}.about{font-size:14px;margin-bottom:14px}summary{font-weight:600;cursor:pointer}details p{margin-top:10px}.modes{margin-top:8px}.modes button{font-size:13px;padding:5px 10px}.num{font-variant-numeric:tabular-nums}
+@media(max-width:840px){main{padding:14px}section{grid-template-columns:1fr}.card{padding:14px}#mainview{min-height:0;max-height:540px}header{gap:11px}nav button{font-size:13px;padding:6px 10px}#control{grid-template-columns:repeat(6,1fr)}}
+</style></head><body><main>
+<header><div><div class="over">平面几何　/　全等切割</div><h1>两种位置，三种比例</h1></div>
+<nav id="mode"><button data-f="5" class="on">3 ∶ 5　交替翻面</button><button data-f="7">1 ∶ 3　七条边</button><button data-f="9">2 ∶ 3　奇偶分岔</button></nav></header>
+<section><div class="card">
+<div class="row"><h2 id="name"></h2><select id="size" aria-label="选择边数"></select></div>
+<div class="flex modes" id="layers"><button class="on" data-v="all">全部</button><button data-v="0">平移前</button><button data-v="1">平移后</button><button data-v="one">突出一份</button></div>
+<svg id="mainview" viewBox="-1.035 -1.035 2.07 2.07" aria-label="全等切割图"></svg>
+<div class="row"><span class="small" id="info"></span><button id="deselect">返回全图</button></div>
+</div>
+<div class="card"><div class="row"><h2>单独取出一份</h2><span class="tag" id="dense"></span></div>
+<div class="proto"><svg id="proto" aria-label="单个原型的全部分支"></svg></div>
+<div class="row"><span class="small num" id="sizeinfo"></span><span id="metric"></span></div>
+<hr><h3 id="subtitle"></h3><p id="story" class="explain"></p>
+<div id="control"></div><div class="row" id="ops"><div class="flex"><button id="random">随机选择</button><button id="back">重置</button></div><span id="score" class="ref"></span></div>
+<hr><h3>两轮怎么摆</h3><p class="explain" id="recipe"></p>
+<p class="small">扇区编号从正右方开始，按逆时针方向增加。一次平移的长度是 1。两轮用的都是上面这一份，各分支一起移动。</p>
+</div></section>
+<details class="card about"><summary>图中的比例和自由度如何理解？</summary>
+<p>比例指边数与份数之比。图中允许一份由多个分支组成。这里的两种位置指向右平移 1 或留在原地，之后还可对整份作正多边形的旋转或镜像。仅讨论平移平行于所在扇区一条径向边且不跨区的情形。</p>
+<p>3 ∶ 5 模式的 12 个按钮分别翻转两个三角棋盘中的交替圈。每个圈都会把几块小区域移到新位置。数字统计固定坐标中的不同原型，同构的图形可能重复。1 ∶ 3 模式的按钮翻转每对相对扇区中的拼接方向。2 ∶ 3 展示两种最小尺度的例子。</p>
+<p>几何按双精度渲染。显示的直边数沿边界合并连续共线段，分叉处断开，作为保守上界。数学论证与精确核验见配套的 two_positions.pdf 和 two_positions.py。</p>
+</details></main>
+<script>
+'use strict';
+const tables={"5": [["11 00 28 00 0c 03 00 30 30 00 0c 30 30 00 0c", "00 44 00 44 11 00 41 00 00 44 11 00 00 44", "82 00 44 03 00 c0 30 03 00 03 00 00 0c", "00 44 30 22 00 14 00 14 41 00 00 44", "c0 11 00 00 44 00 06 00 14 c0 c0", "30 00 0c 41 00 88 00 0c 00 0c", "00 14 03 00 60 00 44 00 0c", "03 00 30 41 00 c0 00 44", "03 00 00 14 41 00 c0", "00 44 30 00 0c c0", "c0 11 00 00 0c", "03 00 00 44", "03 00 c0", "00 44", "c0"], ["11 00 28 00 0c 11 00 30 00 0c 30 30 00 0c", "00 44 00 44 11 00 c0 00 44 11 00 00 44", "82 00 44 03 00 90 03 00 03 00 00 0c", "00 44 30 00 14 00 0c 41 00 00 44", "c0 11 00 c0 00 06 00 14 c0 c0", "11 00 09 00 82 00 44 00 0c", "00 0c 30 c0 00 44 00 0c", "03 00 00 14 c0 00 44", "00 44 30 00 0c c0", "c0 11 00 00 0c", "03 00 00 44", "03 00 c0", "00 44", "c0"]], "7": [["01 00 04", "00 04", "40"], ["00 04", "40"]], "9": [["11 00 0c", "00 44", "c0"], ["00 0c", "c0"]], "8": [["00 0c 20 09 10 03 00 00 0c", "c0 11 40 30 80 28 c0 c0", "02 04 11 00 28 00 0c", "90 03 00 22 00 44", "01 08 82 00 44", "30 82 00 44", "00 0c c0", "00 0c", "c0"], ["00 0c 01 08 03 00 00 0c", "c0 11 40 80 28 c0 c0", "10 04 88 60 00 0c", "80 08 06 00 44", "30 82 00 44", "00 0c c0", "00 0c", "c0"]]},cycles=[[[[4, 8, 0, 1], [4, 8, 7, 0], [4, 6, 5, 1], [4, 6, 0, 0], [6, 6, 2, 1], [6, 6, 5, 0], [6, 8, 7, 1], [6, 8, 2, 0]], [[3, 5, 6, 1], [3, 5, 1, 0], [5, 5, 3, 1], [5, 5, 6, 0], [5, 3, 4, 1], [5, 3, 3, 0], [3, 3, 1, 1], [3, 3, 4, 0]], [[6, 4, 1, 1], [6, 4, 4, 0], [6, 6, 6, 1], [6, 6, 1, 0], [8, 6, 3, 1], [8, 6, 6, 0], [8, 4, 4, 1], [8, 4, 3, 0]], [[5, 3, 2, 1], [5, 3, 5, 0], [5, 5, 7, 1], [5, 5, 2, 0], [3, 5, 0, 1], [3, 5, 7, 0], [3, 3, 5, 1], [3, 3, 0, 0]], [[0, 2, 6, 0], [0, 0, 4, 1], [0, 0, 1, 0], [2, 0, 3, 1], [2, 0, 4, 0], [2, 2, 6, 1], [2, 2, 3, 0], [0, 2, 1, 1]], [[0, 2, 7, 1], [0, 2, 0, 0], [2, 2, 2, 1], [2, 2, 7, 0], [2, 0, 5, 1], [2, 0, 2, 0], [0, 0, 0, 1], [0, 0, 5, 0]]], [[[4, 5, 3, 0], [3, 6, 7, 1], [3, 6, 0, 0], [5, 6, 2, 1], [5, 6, 7, 0], [4, 5, 1, 1]], [[4, 5, 0, 0], [6, 5, 2, 1], [6, 5, 7, 0], [5, 4, 1, 1], [5, 4, 3, 0], [4, 5, 7, 1]], [[2, 5, 3, 1], [2, 5, 6, 0], [2, 3, 4, 1], [2, 3, 1, 0], [3, 4, 7, 1], [3, 4, 2, 0], [1, 4, 0, 1], [1, 4, 5, 0]], [[3, 2, 1, 1], [3, 2, 4, 0], [3, 4, 6, 1], [3, 4, 3, 0], [2, 3, 5, 1], [2, 3, 0, 0], [4, 3, 2, 1], [4, 3, 7, 0]], [[0, 2, 6, 0], [0, 0, 4, 1], [0, 0, 1, 0], [2, 0, 3, 1], [2, 0, 4, 0], [2, 2, 6, 1], [2, 2, 3, 0], [0, 2, 1, 1]], [[0, 2, 7, 1], [0, 2, 0, 0], [2, 2, 2, 1], [2, 2, 7, 0], [2, 0, 5, 1], [2, 0, 2, 0], [0, 0, 0, 1], [0, 0, 5, 0]]]];
+const $=id=>document.getElementById(id),tau=2*Math.PI;
+let f='5',n=12,sel=-1,layer='all',bits=[],acts=[],d=15;
+const rgb=['#175f72','#60aca1','#2c74a1','#9bd2ba','#118574','#85acdc','#355497','#65bbc9','#345c74','#a4dbd9','#0b7c85','#73b896','#564e9b','#81c9b7','#2388a0','#aac9e6','#14685b','#87b5c4','#405889','#8cd5b1','#35768e','#accbcf','#306c71','#80a5ca'];
+const warm=['#efad45','#c64631','#f7cc63','#d46740','#f39661','#b24247','#f4bd61','#cf4e27','#fccd9a','#ba5046','#dd823e','#e8916b','#e6a532','#d36b50','#fbc074','#c94240','#e88738','#bf5854','#f3c470','#d46c30','#ffcb72','#b33e33','#de9563','#f8b986'];
+function geometry(){
+ const type=f==='9'&&n%4===0?'8':f;
+ const q=tables[type].map(T=>T.map(s=>s.split(' ').map(x=>parseInt(x,16))));
+ d=q[0].length;
+ if(f==='5')bits.forEach((v,c)=>{if(v)for(let [x,y,l] of cycles[Math.floor(c/6)][c%6])q[Math.floor(c/6)][y][x]^=1<<l});
+ const edges=new Map(),vv=new Map(),key=p=>p.join(',');
+ function edge(u,v){let a=key(u),b=key(v);vv.set(a,u);vv.set(b,v);
+   let e=a<b?a+';'+b:b+';'+a;if(edges.has(e))edges.delete(e);else edges.set(e,{a,b});}
+ for(let k=0;k<2;k++)q[k].forEach((row,y)=>row.forEach((mask,x)=>{
+  for(let l=0;l<8;l++)if(mask>>l&1){
+   const s=(l&2)?-1:1,b=(l&1)?-1:1;
+   let p=[[2*k,2*k],[2,0],[1,1]].map(([u,v])=>{let U=2*x+u,V=2*y+v;return l<4?[s,U,V*b]:[s,V,U*b]});
+   p.forEach((v,i)=>edge(v,p[(i+1)%3]));
+  }
+ }));
+ const adj=new Map();
+ for(const e of edges.values())for(let z of [e.a,e.b]){
+  if(!adj.has(z))adj.set(z,[]);adj.get(z).push(e);
+ }
+ let E=edges.size;
+ for(let [v,es] of adj){
+  if(es.length!==2)continue;
+  const [,x,y]=vv.get(v),[[,a,b],[,c,h]]=es.map(e=>vv.get(e.a===v?e.b:e.a));
+  if((y!==0||b*h>=0)&&(x-a)*(h-y)===(y-b)*(c-x))E--;
+ }
+ const C=Math.cos(tau/n),S=Math.sin(tau/n);
+ let points=[];
+ function xy(z){let [s,u,v]=vv.get(z);let p=[s*(u+C*Math.abs(v))/(2*d),s*S*v/(2*d)];points.push(p);return p.map(x=>x.toFixed(8)).join(' ')}
+ let path='';
+ for(let e of edges.values()){
+  if(e.done)continue;
+  let x=e.a;path+='M'+xy(x);
+  do{const a=adj.get(x).find(o=>!o.done);a.done=true;x=a.a===x?a.b:a.a;if(x!==e.a)path+='L'+xy(x)}while(x!==e.a);
+  path+='Z';
+ }
+ const X=points.map(p=>p[0]),Y=points.map(p=>-p[1]);
+ let l=Math.min(...X)-.055,b=Math.min(...Y)-.07,w=Math.max(...X)+.055-l,h=Math.max(...Y)+.07-b;
+ $('proto').setAttribute('viewBox',[l,b,w,h].join(' '));
+ $('proto').innerHTML='<path transform="scale(1 -1)" d="'+path+'" fill="'+(sel<0?'#097b70':color(sel))+'" fill-rule="evenodd" stroke="#173d41" stroke-width=".0027" stroke-linejoin="round"/>';
+ $('metric').textContent='直边数 ≤ '+E;
+ return path;
+}
+function color(i){
+ const [,e,t]=acts[i];if(f==='7')return t?warm[i%2]:['#156975','#83c5b5'][i%2];
+ return t?warm[(i-n)%warm.length]:rgb[i%rgb.length];
+}
+function draw(){
+ acts=[];
+ for(let i=0;i<n;i++){acts.push([i,1,0]);if(f==='7')acts.push([i,-1,0])}
+ if(f==='7'){
+  for(let i=0;i<n/2;i++){let j=i+bits[i]*n/2;acts.push([(j+n/2)%n,1,1],[(j+1)%n,-1,1])}
+ }else if(f==='5'){
+  for(let i=0;i<n;i++)if(i%3!==0)acts.push([i,i%3===2?1:-1,1]);
+ }else for(let i=0;i<n;i+=2)acts.push([i,1,1]);
+ let path=geometry(),rim=Array.from({length:n},(_,i)=>[Math.cos(i*tau/n),Math.sin(i*tau/n)].join(',')).join(' ');
+ let a='<defs><path id="Q" d="'+path+'" fill-rule="evenodd"/></defs><g transform="scale(1 -1)" stroke="#14343d" stroke-linejoin="round"><polygon points="'+rim+'" fill="#e9efeb" stroke-width=".003"/>';
+ for(let i of [...acts.keys()].sort((x,y)=>(x===sel)-(y===sel))){
+  let [j,e,t]=acts[i];if((layer==='0'||layer==='1')&&t!==+layer)continue;
+  let sw=sel===i?.0045:(f==='5'?.00165:.003);
+  a+='<use data-i="'+i+'" href="#Q" transform="rotate('+(360*j/n)+') scale(1 '+e+') translate('+(t/d)+' 0)" fill="'+color(i)+'" stroke-width="'+sw+'" opacity="'+(sel<0||sel===i?1:.13)+'"/>';
+ }
+ $('mainview').innerHTML=a+'<polygon points="'+rim+'" stroke-width=".004" pointer-events="none" fill="none"/></g>';
+ $('name').textContent='正 '+n+' 边形 · '+acts.length+' 等分';
+ $('dense').textContent=n>=8?'平移群稠密':'格点平移';
+ $('sizeinfo').textContent='外接半径 '+d+'　/　'+(sel<0?'标准位置':'第 '+(sel+1)+' 份还原');
+ $('info').textContent=sel<0?'点任一色块，追踪同一份的全部分支。':('第 '+(sel+1)+' 份　'+(acts[sel][2]?'右移 1，':'')+(acts[sel][1]<0?'翻面，':'')+'旋转 '+acts[sel][0]+' 步');
+ for(let b of $('layers').children)b.classList.toggle('on',b.dataset.v===layer);
+ $('control').innerHTML=bits.map((val,i)=>'<button title="切换第 '+(i+1)+' 组" data-b="'+i+'" class="'+(val?'on':'')+'" aria-pressed="'+!!val+'">'+(f==='7'?(i+1)+' · '+val:(i>=6?'B':'A')+(i%6+1))+'</button>').join('');
+ $('score').textContent='已翻 '+bits.reduce((x,y)=>x+y,0)+' / '+bits.length;
+}
+function reset(){
+ bits=Array(f==='7'?n/2:f==='5'?12:0).fill(0);sel=-1;layer='all';
+ $('ops').style.display=bits.length?'':'none';
+ $('subtitle').textContent=f==='5'?'翻转局部配对':f==='7'?'翻转相对扇区':'同一比例，两个尺度';
+ $('story').textContent=f==='5'?'下列十二组换位互不冲突。试着改变其中几组，也可以先点「突出一份」，看哪些区域发生了变化。':f==='7'?'每个按钮代表一条直径。拨动它只会改变两端中圈的拼接方向。当前有 '+(2**(n/2)).toLocaleString()+' 种带编号的选择。':'边数除以 4 余 2 时，三等分的半径网格就够了。边数能被 4 整除时，最小尺度升到 9。可切换正十边形与正十二边形对比。';
+ $('recipe').innerHTML=f==='7'?'<span class="bl">蓝绿 '+2*n+' 份</span> 用全体旋转与反射铺满中心和外圈。<span class="or">橙黄 '+n+' 份</span> 两两配对，每对填两个相对扇区的中圈。':f==='5'?'<span class="bl">蓝绿 '+n+' 份</span> 依次旋转一整圈。<span class="or">橙红 '+(2*n/3)+' 份</span> 平移后，转角步数除以 3 余 1 的翻面，余 2 的保持原朝向。':'<span class="bl">蓝绿 '+n+' 份</span> 依次旋转一整圈。<span class="or">橙红 '+(n/2)+' 份</span> 平移之后，每隔一个扇区摆一份。';
+ draw();
+}
+function init(){
+ const sizes=f==='5'?[6,12,18,24]:[6,8,10,12,14,16,18,20,22,24];
+ n=f==='9'?10:12;
+ $('size').innerHTML=sizes.map(i=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+i+' 边形</option>').join('');
+ for(let b of $('mode').children)b.classList.toggle('on',b.dataset.f===f);
+ reset();
+}
+$('mode').onclick=e=>{if(e.target.dataset.f){f=e.target.dataset.f;init()}};
+$('size').onchange=e=>{n=+$('size').value;reset()};
+$('mainview').onclick=e=>{if(e.target.dataset.i!=null){let i=+e.target.dataset.i;sel=sel===i?-1:i;if(sel===-1&&layer==='one')layer='all';draw()}};
+$('layers').onclick=e=>{if(e.target.dataset.v!=null){layer=e.target.dataset.v;sel=layer==='one'?Math.max(sel,0):-1;draw()}};
+$('control').onclick=e=>{let j=e.target.dataset.b;if(j!=null){bits[+j]^=1;draw()}};
+$('random').onclick=()=>{bits=bits.map(()=>+(Math.random()>.5));draw()};
+$('back').onclick=()=>{bits.fill(0);draw()};
+$('deselect').onclick=()=>{sel=-1;layer='all';draw()};
+init();
+</script></body></html>

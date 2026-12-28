@@ -1,0 +1,5 @@
+depth, lines, cells: 0 6 2
+depth, lines, cells: 3 26 131
+depth, lines, cells: 5 52 601
+lines, variables, equations: 138 3255 2568
+column indices: [0, 591, 2048, 3077] values: [1 0 0 0]
