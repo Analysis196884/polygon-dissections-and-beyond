@@ -1,0 +1,259 @@
+@[reducible] def Polygon.Bar.H₁ : {k G M : Type} →
+  [inst : CommRing k] → [inst_1 : Group G] → [inst_2 : AddCommGroup M] → [inst_3 : Module k M] → Action k G M → Type :=
+fun {k G M} [CommRing k] [Group G] [AddCommGroup M] [Module k M] ρ =>
+  ↥(Bar.Z₁ ρ) ⧸ Submodule.comap (Bar.Z₁ ρ).subtype (Bar.B₁ ρ)
+def Polygon.Motion.B : {k G M : Type} →
+  [inst : CommRing k] →
+    [inst_1 : Group G] →
+      [inst_2 : AddCommGroup M] → [inst_3 : Module k M] → Subgroup G → G → Action k G M → Submodule k M :=
+fun {k G M} [CommRing k] [Group G] [AddCommGroup M] [Module k M] H T ρ =>
+  Submodule.span k {y | ∃ c x, (d H T k) c = 0 ∧ y = ((evaluate ρ) c) x}
+@[reducible] def Polygon.Motion.ExchangeH₁ : {k G M : Type} →
+  [inst : CommRing k] →
+    [inst_1 : Group G] → [inst_2 : AddCommGroup M] → [inst_3 : Module k M] → Subgroup G → G → Action k G M → Type :=
+fun {k G M} [CommRing k] [Group G] [AddCommGroup M] [Module k M] H T ρ =>
+  ↥(Z H T ρ) ⧸ Submodule.comap (Z H T ρ).subtype (B H T ρ)
+structure Polygon.Motion.Cut {k G M : Type} [CommRing k] [Group G] [AddCommGroup M] [Module k M] (H : Subgroup G)
+  (ρ : Action k G M) [Fintype ↥H] : Type
+number of parameters: 10
+fields:
+  Polygon.Motion.Cut.take : M →ₗ[k] M
+  Polygon.Motion.Cut.partition : ∀ (x : M), ∑ h, (ρ ↑h) (self.take ((ρ (↑h)⁻¹) x)) = x
+constructor:
+  Polygon.Motion.Cut.mk {k G M : Type} [CommRing k] [Group G] [AddCommGroup M] [Module k M] {H : Subgroup G}
+    {ρ : Action k G M} [Fintype ↥H] (take : M →ₗ[k] M) (partition : ∀ (x : M), ∑ h, (ρ ↑h) (take ((ρ (↑h)⁻¹) x)) = x) :
+    Cut H ρ
+Polygon.Motion.Cut.comparison {k G M : Type} [CommRing k] [Group G] [AddCommGroup M] [Module k M] {H : Subgroup G}
+  (T : G) {ρ : Action k G M} [Fintype ↥H] (C : Cut H ρ) (gen : Generated H T) : ExchangeH₁ H T ρ ≃ₗ[k] Bar.H₁ ρ
+Polygon.Motion.comparison_natural {k G M N : Type} [CommRing k] [Group G] [AddCommGroup M] [Module k M] [AddCommGroup N]
+  [Module k N] {H : Subgroup G} {T : G} {ρ : Action k G M} {σ : Action k G N} (f : Bar.Morphism ρ σ) [Fintype ↥H]
+  (C : Cut H ρ) (C' : Cut H σ) (gen : Generated H T) {x : M} (hx : x ∈ Z H T ρ) :
+  f.onLetters ((C.J T) x) = (C'.J T) (f.hom x)
+def Polygon.Motion.Graph.HasOdd : {G : Type} → [inst : Group G] → Subgroup G → G → Prop :=
+fun {G} [Group G] H T => ∃ E S, S.Nonempty ∧ Graph.Circuit T E S
+def Polygon.Motion.Graph.Circuit : {G : Type} →
+  [inst : Group G] → {H : Subgroup G} → G → Set G → Set (Vertex H) → Prop :=
+fun {G} [Group G] {H} T E S =>
+  ∀ x ∈ S, ∃ y e A, Graph.Path T x y A S false ∧ Graph.Joins T e y x ∧ e ∉ A ∧ E = insert e A
+inductive Polygon.Motion.Graph.Path : {G : Type} →
+  [inst : Group G] → {H : Subgroup G} → G → Vertex H → Vertex H → Set G → Set (Vertex H) → Bool → Prop
+number of parameters: 5
+constructors:
+Polygon.Motion.Graph.Path.start : ∀ {G : Type} [inst : Group G] {H : Subgroup G} {T : G} {x : Vertex H},
+  Graph.Path T x x ∅ {x} false
+Polygon.Motion.Graph.Path.step : ∀ {G : Type} [inst : Group G] {H : Subgroup G} {T : G} {x y z : Vertex H} {E : Set G}
+  {S : Set (Vertex H)} {b : Bool} {e : G},
+  Graph.Path T x y E S b → Graph.Joins T e y z → z ∉ S → e ∉ E → Graph.Path T x z (insert e E) (insert z S) !b
+Polygon.Motion.Graph.HasOdd.generation {G : Type} [Group G] {H : Subgroup G} {T : G} (odd : Graph.HasOdd H T)
+  [Fintype ↥H] (gen : Generated H T) : UnitGeneration H T
+Polygon.Motion.Model.theorem_4_2_2 {G M N : Type} [Group G] [AddCommGroup N] [AddCommGroup M] [Module F₂ M]
+  {H : Subgroup G} [Fintype ↥H] {T : G} {σ : Action ℤ G N} {ρ : Action F₂ G M} (D : Model H T σ ρ) (cov : D.Exact)
+  (gen : Generated H T) (odd : Graph.HasOdd H T) (C : Cut H σ) (tf : ∀ (z : N), z + z = 0 → z = 0)
+  (x y : D.problem.Sol) :
+  (D.problem.reachable x y → D.indicator ↑x - D.indicator ↑y ∈ formal H T σ) ∧
+    (D.indicator ↑x - D.indicator ↑y ∈ formal H T σ ↔ D.problem.delta x y = 0)
+structure Polygon.Regions.Pieces {X G : Type} [Group G] [MulAction G X] (A : Family ℤ G X) (S : Family F₂ G X) : Prop
+number of parameters: 6
+fields:
+  Polygon.Regions.Pieces.reduce : ∀ f ∈ A.carrier, (fun p => ↑(f p)) ∈ S.carrier
+  Polygon.Regions.Pieces.binary : ∀ f ∈ S.carrier, (fun p => ↑(ZMod.val (f p))) ∈ A.carrier
+  Polygon.Regions.Pieces.halves : ∀ f ∈ A.carrier, (fun p => f p / 2) ∈ A.carrier
+  Polygon.Regions.Pieces.finiteValues : ∀ f ∈ A.carrier, ∃ L, ∀ (p : X), f p ∈ L
+  Polygon.Regions.Pieces.level : ∀ f ∈ A.carrier, ∀ (n : ℤ), n ≠ 0 → (fun p => if f p = n then 1 else 0) ∈ A.carrier
+constructor:
+  Polygon.Regions.Pieces.mk {X G : Type} [Group G] [MulAction G X] {A : Family ℤ G X} {S : Family F₂ G X}
+    (reduce : ∀ f ∈ A.carrier, (fun p => ↑(f p)) ∈ S.carrier)
+    (binary : ∀ f ∈ S.carrier, (fun p => ↑(ZMod.val (f p))) ∈ A.carrier)
+    (halves : ∀ f ∈ A.carrier, (fun p => f p / 2) ∈ A.carrier) (finiteValues : ∀ f ∈ A.carrier, ∃ L, ∀ (p : X), f p ∈ L)
+    (level : ∀ f ∈ A.carrier, ∀ (n : ℤ), n ≠ 0 → (fun p => if f p = n then 1 else 0) ∈ A.carrier) : Pieces A S
+def Polygon.Regions.Pieces.model : {X G : Type} →
+  [inst : Group G] →
+    [inst_1 : MulAction G X] →
+      {H : Subgroup G} →
+        [inst_2 : Fintype ↥H] →
+          {A : Family ℤ G X} →
+            {S : Family F₂ G X} →
+              Pieces A S →
+                (T : G) →
+                  {W : Set X} →
+                    Transversal H W →
+                      (∀ f ∈ S.carrier, (Regions.restrict W) f ∈ S.carrier) →
+                        ↥S.carrier → Model H T A.action S.action :=
+fun {X G} [Group G] [MulAction G X] {H} [Fintype ↥H] {A} {S} P T {W} rep closed b =>
+  { modTwo := P.reduction, indicator := P.indicator, section_eq := ⋯, patch := Pieces.Patch,
+    packed := fun r e U => ∀ (p : X), ↑r p + ↑(copies A.action U e) p ≤ 1, target := (incidence H T S.action) b,
+    genuine := fun u => (fullCover H T A.action) (P.indicator u) = (fullCover H T A.action) (P.indicator b),
+    parity := ⋯ }
+Polygon.Regions.Pieces.main {X G : Type} [Group G] [MulAction G X] {H : Subgroup G} [Fintype ↥H] {T : G}
+  {A : Family ℤ G X} {S : Family F₂ G X} (P : Pieces A S) {W : Set X} (rep : Transversal H W)
+  (closed : ∀ f ∈ S.carrier, (Regions.restrict W) f ∈ S.carrier) (b : ↥S.carrier)
+  (closedInt : ∀ f ∈ A.carrier, (Regions.restrict W) f ∈ A.carrier) (gen : Generated H T) (odd : Graph.HasOdd H T)
+  (x y : (P.model T rep closed b).problem.Sol) :
+  let D := P.model T rep closed b;
+  let Δ := (S.hOne T gen rep closed) (D.problem.delta x y);
+  (D.problem.reachable x y → P.indicator ↑x - P.indicator ↑y ∈ formal H T A.action) ∧
+    (P.indicator ↑x - P.indicator ↑y ∈ formal H T A.action ↔ Δ = 0) ∧
+      ((P.stock.rules H T).stable (P.indicator ↑x) (P.indicator ↑y) ↔ Δ = 0)
+structure Polygon.Motion.Model.GeometricInput {G N M : Type} [Group G] [AddCommGroup N] [AddCommGroup M] [Module F₂ M]
+  {H : Subgroup G} {T : G} [Fintype ↥H] {σ : Action ℤ G N} {ρ : Action F₂ G M} (D : Model H T σ ρ) : Type
+number of parameters: 13
+fields:
+  Polygon.Motion.Model.GeometricInput.exactCover : D.Exact
+  Polygon.Motion.Model.GeometricInput.fix : D.problem.State → D.problem.Sol
+  Polygon.Motion.Model.GeometricInput.unchanged : ∀ (x : D.problem.Sol), self.fix (D.problem.embed x) = x
+  Polygon.Motion.Model.GeometricInput.correction : ∀ (x : D.problem.State), ↑(self.fix x) - ↑x ∈ B H T ρ
+  Polygon.Motion.Model.GeometricInput.subdivision : ∀ (u v : D.problem.State) (c : G →₀ F₂) (e : M),
+      (d H T F₂) c = 0 → ↑v - ↑u = ((evaluate ρ) c) e → D.Split self.fix c e u v
+constructor:
+  Polygon.Motion.Model.GeometricInput.mk {G N M : Type} [Group G] [AddCommGroup N] [AddCommGroup M] [Module F₂ M]
+    {H : Subgroup G} {T : G} [Fintype ↥H] {σ : Action ℤ G N} {ρ : Action F₂ G M} {D : Model H T σ ρ}
+    (exactCover : D.Exact) (fix : D.problem.State → D.problem.Sol)
+    (unchanged : ∀ (x : D.problem.Sol), fix (D.problem.embed x) = x)
+    (correction : ∀ (x : D.problem.State), ↑(fix x) - ↑x ∈ B H T ρ)
+    (subdivision :
+      ∀ (u v : D.problem.State) (c : G →₀ F₂) (e : M),
+        (d H T F₂) c = 0 → ↑v - ↑u = ((evaluate ρ) c) e → D.Split fix c e u v) :
+    D.GeometricInput
+def Polygon.Motion.Model.Chart : {G N M : Type} →
+  [inst : Group G] →
+    [inst_1 : AddCommGroup N] →
+      [inst_2 : AddCommGroup M] →
+        [inst_3 : Module F₂ M] →
+          {H : Subgroup G} → {T : G} → {σ : Action ℤ G N} → {ρ : Action F₂ G M} → Model H T σ ρ → M → M → Prop :=
+fun {G N M} [Group G] [AddCommGroup N] [AddCommGroup M] [Module F₂ M] {H} {T} {σ} {ρ} D x y =>
+  ∃ A B e r,
+    D.patch e ∧
+      D.patch r ∧
+        Disjoint A B ∧
+          D.packed r e (A ∪ B) ∧
+            D.indicator x = r + copies σ A e ∧ D.indicator y = r + copies σ B e ∧ ∃ read, Model.Reads e (A ∪ B) read
+Polygon.Motion.Model.classify {G N M : Type} [Group G] [AddCommGroup N] [AddCommGroup M] [Module F₂ M] {H : Subgroup G}
+  {T : G} [Fintype ↥H] {σ : Action ℤ G N} {ρ : Action F₂ G M} (D : Model H T σ ρ) (A : D.GeometricInput) (C : Cut H ρ)
+  (gen : Generated H T) (b : D.problem.Sol) : Quotient D.problem.classes ≃ Bar.H₁ ρ
+Polygon.Motion.Model.criterion {G N M : Type} [Group G] [AddCommGroup N] [AddCommGroup M] [Module F₂ M] {H : Subgroup G}
+  {T : G} [Fintype ↥H] {σ : Action ℤ G N} {ρ : Action F₂ G M} (D : Model H T σ ρ) (A : D.GeometricInput) (C : Cut H ρ)
+  (x y : D.problem.Sol) :
+  (D.problem.reachable x y ↔ D.indicator ↑x - D.indicator ↑y ∈ formal H T σ) ∧
+    (D.indicator ↑x - D.indicator ↑y ∈ formal H T σ ↔ D.problem.delta x y = 0)
+Polygon.Motion.Problem.reduced_zero {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] {H : Subgroup G} {T : G}
+  {ρ : Action F₂ G M} [MetricSpace M] (D : Problem H T ρ) [Fintype ↥H] (C : Cut H ρ) (R : D.Repair) (b : D.Sol)
+  (dense : D.denseClasses) (hc : Continuous fun z => C.fold ((ρ T) z - z))
+  (shift : ∀ (a u v : M), dist (a + u) (a + v) = dist u v) : closure ↑(B H T ρ) = ↑(Z H T ρ)
+Polygon.Motion.Problem.density_of_closure {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] {H : Subgroup G} {T : G}
+  {ρ : Action F₂ G M} [MetricSpace M] (D : Problem H T ρ) [Fintype ↥H] (C : Cut H ρ) (R : D.Repair)
+  (hcl : closure ↑(B H T ρ) = ↑(Z H T ρ)) (shift : ∀ (a u v : M), dist (a + u) (a + v) = dist u v)
+  (cont : ∀ (b : D.Sol) (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (u : D.State), dist ↑u ↑b < η → dist ↑(R.fix u) ↑b < ε) :
+  D.denseClasses
+Polygon.Motion.summable_obstruction {G M N : Type} [Group G] [AddCommGroup M] [Module F₂ M] [AddCommGroup N]
+  [Module F₂ N] {H : Subgroup G} {T : G} {ρ : Action F₂ G M} {σ : Action F₂ G N} [MetricSpace M] [MetricSpace N]
+  [IsTopologicalAddGroup N] {I : Type} [Fintype I] (f : Bar.Morphism ρ σ) (X : ℕ → M) (y : M)
+  (limit : Filter.Tendsto X Filter.atTop (nhds y)) (incl : Continuous ⇑f.hom) (c : I → G →₀ F₂)
+  (closed : ∀ (i : I), (d H T F₂) (c i) = 0) (ct : ∀ (i : I), Continuous ⇑((evaluate σ) (c i))) (u : I → ℕ → N)
+  (initial : ∀ (i : I), u i 0 = 0) (box : Set N) (complete : IsComplete box) (bounded : ∀ (i : I) (j : ℕ), u i j ∈ box)
+  (step : ∀ (j : ℕ), f.hom (X (j + 1) - X j) = ∑ i, ((evaluate σ) (c i)) (u i (j + 1) - u i j))
+  (cost : ∀ (i : I) (j : ℕ), dist (u i j) (u i (j + 1)) ≤ dist (X j) (X (j + 1)))
+  (total : Summable fun j => dist (X j) (X (j + 1))) : f.hom (y - X 0) ∈ B H T σ
+Polygon.Transfer.trH₁ {k G M : Type} [CommRing k] [Group G] [AddCommGroup M] [Module k M] (L : Subgroup G)
+  (ρ : Action k G M) [Fintype (Vertex L)] : Bar.H₁ ρ →ₗ[k] Bar.H₁ (Transfer.restrict L ρ)
+structure Polygon.Detection.Cover {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] (L : Subgroup G)
+  [Fintype (Vertex L)] (ρ : Action F₂ G M) (D P U : Type) [Group D] [Group P] [Group U] : Type
+number of parameters: 14
+fields:
+  Polygon.Detection.Cover.proj : P →* D
+  Polygon.Detection.Cover.onto : Function.Surjective ⇑self.proj
+  Polygon.Detection.Cover.incl : U →* P
+  Polygon.Detection.Cover.exact : ∀ (p : P), self.proj p = 1 ↔ ∃ u, self.incl u = p
+  Polygon.Detection.Cover.base : Bar.H₁ ρ ≃ₗ[F₂] ↥(Mirror.characters P)
+  Polygon.Detection.Cover.upstairs : Bar.H₁ (Transfer.restrict L ρ) →ₗ[F₂] ↥(Mirror.characters U)
+  Polygon.Detection.Cover.faithful : Function.Injective ⇑self.upstairs
+  Polygon.Detection.Cover.square : ∀ (a : Bar.H₁ ρ) (u : U),
+      ↑(self.upstairs ((trH₁ L ρ) a)) u = ↑(self.base a) (self.incl u)
+constructor:
+  Polygon.Detection.Cover.mk {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] {L : Subgroup G} [Fintype (Vertex L)]
+    {ρ : Action F₂ G M} {D P U : Type} [Group D] [Group P] [Group U] (proj : P →* D) (onto : Function.Surjective ⇑proj)
+    (incl : U →* P) (exact : ∀ (p : P), proj p = 1 ↔ ∃ u, incl u = p) (base : Bar.H₁ ρ ≃ₗ[F₂] ↥(Mirror.characters P))
+    (upstairs : Bar.H₁ (Transfer.restrict L ρ) →ₗ[F₂] ↥(Mirror.characters U)) (faithful : Function.Injective ⇑upstairs)
+    (square : ∀ (a : Bar.H₁ ρ) (u : U), ↑(upstairs ((trH₁ L ρ) a)) u = ↑(base a) (incl u)) : Detection.Cover L ρ D P U
+Polygon.Detection.Cover.five {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] {L : Subgroup G} [Fintype (Vertex L)]
+  {ρ : Action F₂ G M} {P U : Type} [Group P] [Group U] (d : Detection.Cover L ρ (DihedralGroup 5) P U) :
+  ↥(LinearMap.ker (trH₁ L ρ)) ≃ₗ[F₂] F₂
+Polygon.Detection.Cover.twelve {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] {L : Subgroup G}
+  [Fintype (Vertex L)] {ρ : Action F₂ G M} {P U : Type} [Group P] [Group U]
+  (d : Detection.Cover L ρ (DihedralGroup 12) P U) : ↥(LinearMap.ker (trH₁ L ρ)) ≃ₗ[F₂] F₂ × F₂
+Polygon.Detection.line_family {G M : Type} [Group G] [AddCommGroup M] [Module F₂ M] {L : Subgroup G}
+  [Fintype (Vertex L)] {ρ : Action F₂ G M} {I Q : Type} (z : I → Bar.H₁ ρ) (vanish : ∀ (i : I), (trH₁ L ρ) (z i) = 0)
+  (read : Bar.H₁ ρ →ₗ[F₂] Q →₀ F₂) (left : Q) (right : I → Q) (inj : Function.Injective right)
+  (sep : ∀ (i : I), left ≠ right i)
+  (mark : ∀ (i : I), read (z i) = Finsupp.single left 1 - Finsupp.single (right i) 1) : ∃ f, Function.Injective ⇑f
+Polygon.Band.cross_self_orbits {A V : Type} [AddCommGroup A] [AddCommGroup V] {G M : Type} [Group G] [AddCommGroup M]
+  [Module F₂ M] {H : Subgroup G} {T : G} {ρ : Action F₂ G M} [Fintype ↥H] (D : Problem H T ρ) (R : D.Repair)
+  (C : Cut H ρ) (x y : D.Sol) (tr : ExchangeH₁ H T ρ → V) (J : ExchangeH₁ H T ρ → F₂ × F₂)
+  (detect : ∀ (α : ExchangeH₁ H T ρ), tr α = 0 → J α = 0 → α = 0) (a b : A) (ha : a + a = 0) (hb : b + b = 0)
+  (height : tr (D.delta x y) = 0 ↔ Band.Height a + Band.Height b = 0) (mirror : J (D.delta x y) = 0) : D.reachable x y
+Polygon.Band.strip_iff {A V : Type} [AddCommGroup A] [AddCommGroup V] [Module F₂ V] (z : A → A → V)
+  (add : Band.Interval z) (s : Set A)
+  (planes :
+    ∀ a ∈ s,
+      ∃ b m,
+        Band.Interval m ∧ (∀ (x y : A), m (x + a) (y + a) = m x y) ∧ ∀ (x y : A), z x y = m x y + m (x + b) (y + b))
+  (read : V → A ⧸ AddSubgroup.closure s →₀ F₂) (read0 : read 0 = 0)
+  (detect : ∀ (x y : A), read (z x y) = Finsupp.single (↑x) 1 - Finsupp.single (↑y) 1) (x y : A) :
+  z x y = 0 ↔ y - x ∈ AddSubgroup.closure s
+Polygon.Mirror.no_symmetric_filling {A : Type} [AddCommGroup A] [Module F₂ A] (X Y s : Module.End F₂ A)
+  (erg : ∀ (x : A), X x = x → Y x = x → s x = x) {f e : A} (flip : s f = f + e) (ne : e ≠ 0) :
+  ¬∃ g, (Mirror.square X Y) g = (Mirror.square X Y) f ∧ s g = g
+Polygon.Block.independent (rh : Bool) (m : ℕ) (bound : m ≤ Block.perimeter rh) (h : m &&& Block.neighbors rh m = 0) :
+  Block.size m ≤ Block.size (Block.neighbors rh m) ∧
+    (Block.size m = Block.size (Block.neighbors rh m) → m ≠ 0 → rh = true ∧ m = 3591 ∧ Block.neighbors rh m = 504)
+Polygon.Block.local_cut (rh : Bool) (m : ℕ) (bound : m ≤ Block.perimeter rh) (nonempty : m ≠ 0)
+  (proper : m ≠ Block.perimeter rh) :
+  4 ≤ Block.cut rh m ∧
+    Block.cut rh m % 2 = 0 ∧
+      (Block.splits m = 0 → 12 ≤ Block.cut rh m) ∧
+        (Block.splits m = 1 →
+          Block.cut rh m = 4 → Block.size m = 1 ∨ Block.size (Block.perimeter rh) = Block.size m + 1)
+Polygon.Block.degree_and_diameter (rh : Bool) (i : ℕ) (hi : i < if rh = true then 12 else 9) :
+  Block.cut rh (2 ^ i) = 4 ∧ Block.ball rh (2 ^ i) (if rh = true then 4 else 3) = Block.perimeter rh
+Polygon.Growth.impossible (U : ℕ → ℕ) (start : 1 ≤ U 0) (upper : U 4096 ≤ 12 * (2 * Growth.R + 1) ^ 2)
+  (step : ∀ j < 4096, ∃ s t, U j + 2 ≤ s + t ∧ 31 * s ≤ 30 * U (j + 1) ∧ 8 * s + 10 * t ≤ 8 * U (j + 1)) : False
+structure Polygon.Regions.RingOfSets (G X : Type) [Group G] [MulAction G X] : Type
+number of parameters: 4
+fields:
+  Polygon.Regions.RingOfSets.ok : Set X → Prop
+  Polygon.Regions.RingOfSets.empty : self.ok ∅
+  Polygon.Regions.RingOfSets.union : ∀ {U V : Set X}, self.ok U → self.ok V → self.ok (U ∪ V)
+  Polygon.Regions.RingOfSets.diff : ∀ {U V : Set X}, self.ok U → self.ok V → self.ok (U \ V)
+  Polygon.Regions.RingOfSets.move : ∀ (g : G) {U : Set X}, self.ok U → self.ok {p | g⁻¹ • p ∈ U}
+constructor:
+  Polygon.Regions.RingOfSets.mk {G X : Type} [Group G] [MulAction G X] (ok : Set X → Prop) (empty : ok ∅)
+    (union : ∀ {U V : Set X}, ok U → ok V → ok (U ∪ V)) (diff : ∀ {U V : Set X}, ok U → ok V → ok (U \ V))
+    (move : ∀ (g : G) {U : Set X}, ok U → ok {p | g⁻¹ • p ∈ U}) : RingOfSets G X
+structure Polygon.Regions.RingOfSets.Simple {X G k : Type} [Group G] [MulAction G X] [CommRing k] (R : RingOfSets G X)
+  (f : X → k) : Prop
+number of parameters: 8
+fields:
+  Polygon.Regions.RingOfSets.Simple.support : ∃ U, R.ok U ∧ ∀ p ∉ U, f p = 0
+  Polygon.Regions.RingOfSets.Simple.finite : ∃ L, ∀ (p : X), f p ∈ L
+  Polygon.Regions.RingOfSets.Simple.slice : ∀ (U : Set X), R.ok U → ∀ (a : k), R.ok {p | p ∈ U ∧ f p = a}
+constructor:
+  Polygon.Regions.RingOfSets.Simple.mk {X G k : Type} [Group G] [MulAction G X] [CommRing k] {R : RingOfSets G X}
+    {f : X → k} (support : ∃ U, R.ok U ∧ ∀ p ∉ U, f p = 0) (finite : ∃ L, ∀ (p : X), f p ∈ L)
+    (slice : ∀ (U : Set X), R.ok U → ∀ (a : k), R.ok {p | p ∈ U ∧ f p = a}) : R.Simple f
+Polygon.Regions.RingOfSets.comparison {X G : Type} [Group G] [MulAction G X] (R : RingOfSets G X) {H : Subgroup G}
+  [Fintype ↥H] {T : G} {W : Set X} (rep : Transversal H W) (hW : ∀ (U : Set X), R.ok U → R.ok (U ∩ W))
+  (gen : Generated H T) : ExchangeH₁ H T (R.family F₂).action ≃ₗ[F₂] Bar.H₁ (R.family F₂).action
+Polygon.Regions.RingOfSets.main {X G : Type} [Group G] [MulAction G X] (R : RingOfSets G X) {H : Subgroup G}
+  [Fintype ↥H] {T : G} {W : Set X} (rep : Transversal H W) (hW : ∀ (U : Set X), R.ok U → R.ok (U ∩ W))
+  (gen : Generated H T) (odd : Graph.HasOdd H T) (b : ↥(R.family F₂).carrier) (x y : (⋯.model T rep ⋯ b).problem.Sol) :
+  let D := ⋯.model T rep ⋯ b;
+  let Δ := (R.comparison rep hW gen) (D.problem.delta x y);
+  (D.problem.reachable x y → ⋯.indicator ↑x - ⋯.indicator ↑y ∈ formal H T (R.family ℤ).action) ∧
+    (⋯.indicator ↑x - ⋯.indicator ↑y ∈ formal H T (R.family ℤ).action ↔ Δ = 0) ∧
+      ((⋯.stock.rules H T).stable (⋯.indicator ↑x) (⋯.indicator ↑y) ↔ Δ = 0)
+Polygon.Regions.readers {X G : Type} [Group G] [MulAction G X] {H : Subgroup G} {T : G} {A : Family ℤ G X}
+  {e : ↥A.carrier} {U : Finset G} (p : X) (inside : ↑e p = 1)
+  (sep :
+    ∀ (g a : G),
+      (∃ u ∈ U, ∃ h, g = ↑h * (T * u) ∨ g = ↑h * u) →
+        (∃ u ∈ U, ∃ h, a = ↑h * (T * u) ∨ a = ↑h * u) → g ≠ a → ↑e (a⁻¹ • g • p) = 0) :
+  ∃ read, Model.Reads e U read

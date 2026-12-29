@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 build.pdf
+PolygonHomology/.lake/
+PolygonHomology/.check.*
+PolygonHomology/lake-manifest.json

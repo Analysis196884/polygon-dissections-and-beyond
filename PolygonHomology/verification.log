@@ -1,0 +1,83 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking PolygonHomology.Bar
+Checking PolygonHomology.Motion
+Checking PolygonHomology.Comparison
+Checking PolygonHomology.Exchange
+Checking PolygonHomology.Integer
+Checking PolygonHomology.Moves
+Checking PolygonHomology.Stable
+Checking PolygonHomology.Local
+Checking PolygonHomology.Transfer
+Checking PolygonHomology.Closure
+Checking PolygonHomology.Coefficients
+Checking PolygonHomology.Mirror
+Checking PolygonHomology.Band
+Checking PolygonHomology.Regions
+Checking PolygonHomology.Growth
+Checking PolygonHomology.Block
+Checking PolygonHomology.BlockFacts
+Checking PolygonHomology.Circuit
+Checking PolygonHomology.Elimination
+Checking PolygonHomology.OddGraph
+Checking PolygonHomology.Criterion
+Checking PolygonHomology.Dissection
+Checking PolygonHomology.Examples
+Checking PolygonHomology.Detection
+Checking PolygonHomology.Algebra
+Checked 950 safe declarations (including generated ones) across 26 modules including root.
+Transitive axiom set: [propext, Classical.choice, Quot.sound]
+'Polygon.Bar.complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Cut.kernel_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Cut.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.Family.hOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.Family.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.modTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Problem.Repair.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Integer.OddWitness.integral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Stable.Rules.stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Model.chart_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Model.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Model.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Transfer.trH₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Transfer.push_tr_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Transfer.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.comparison_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.change_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.summable_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Problem.reduced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Problem.density_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Mirror.pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Mirror.dodecagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Mirror.no_symmetric_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Band.two_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Band.strip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Band.quadratic_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Block.finite_check' depends on axioms: [propext, Quot.sound]
+'Polygon.Block.independent' depends on axioms: [propext, Quot.sound]
+'Polygon.Block.local_cut' depends on axioms: [propext, Quot.sound]
+'Polygon.Block.degree_and_diameter' depends on axioms: [propext, Quot.sound]
+'Polygon.Growth.impossible' depends on axioms: [propext, Quot.sound]
+'Polygon.Motion.Graph.Circuit.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Graph.Circuit.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Graph.Good.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Graph.HasOdd.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Graph.HasOdd.generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Graph.HasOdd.formal_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Stock.stable_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Model.theorem_4_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Motion.Model.stable_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.Pieces.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Examples.three_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Examples.two_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Detection.Cover.kernelIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Detection.Cover.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Detection.Cover.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Detection.line_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.RingOfSets.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.RingOfSets.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.RingOfSets.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.Regions.readers' depends on axioms: [propext, Classical.choice, Quot.sound]
+All checks passed.

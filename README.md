@@ -11,6 +11,7 @@
 - `proofs/`：附录引用的 13 份研究稿 PDF
 - `verify/`：计算证书与验证脚本（Python 标准库为主），`logs/` 为初版运行输出
 - `labs/`：可在浏览器中直接打开的 HTML 交互式图例
+- `PolygonHomology/`：第 4 章交换同调的 Lean 4 形式化验证项目（mathlib `v4.19.0`，详见该目录内的 `README.md`）
 
 ## 编译讲义
 
