@@ -1,11 +1,11 @@
-# 正多边形等分问题研究
-
-本仓库整理了一些关于正多边形等分问题的研究。
+<h1 align="center">正多边形等分问题研究</h1>
 
 <p align="center">
-  <img src="figs/teaser.gif" width="820" alt="正十二边形的两种十六等分与一种十八等分">
+  <img src="figs/teaser.gif" width="100%" alt="正十二边形的两种十六等分与一种十八等分">
   <br>
 </p>
+
+本仓库整理了一些关于正多边形等分问题的研究。
 
 详见合集 [Gallery](https://analysis196884.github.io/polygon-dissections-and-beyond/) 与研究笔记 [polygon-dissections-and-beyond.pdf](polygon-dissections-and-beyond.pdf)（AI-assisted）。
 
