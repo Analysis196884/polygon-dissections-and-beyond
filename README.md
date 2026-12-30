@@ -7,7 +7,7 @@
   <br>
 </p>
 
-详见合集 [Gallery](https://analysis196884.github.io/polygon-dissections-and-beyond/) 与研究笔记 [polygon-dissections-and-beyond.pdf](polygon-dissections-and-beyond.pdf)。
+详见合集 [Gallery](https://analysis196884.github.io/polygon-dissections-and-beyond/) 与研究笔记 [polygon-dissections-and-beyond.pdf](polygon-dissections-and-beyond.pdf)（AI-assisted）。
 
 ## 主要内容
 
@@ -18,6 +18,6 @@
 
 ## 参考
 
-- [kermanx/regular-polygon-dissections](https://github.com/kermanx/regular-polygon-dissections)：局部交换现象的观察与早期构造实例
+- [kermanx/regular-polygon-dissections](https://github.com/kermanx/regular-polygon-dissections)：局部交换现象的观察与思路启发
 - [dtq1997/polygon-dissection](https://github.com/dtq1997/polygon-dissection)：正十二边形九等分原型、[OddFour](https://github.com/dtq1997/polygon-dissection/tree/main/OddFour) 奇数边形四等分修补法，以及 Gallery 的动画编排思路
 - Fedor Kuyanov：滑移反射构造思路

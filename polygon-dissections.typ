@@ -925,7 +925,7 @@ $ H_R (Q)=cal(R)(Q triangle P_R (Q triangle Q_*)). $
 #show heading.where(level:1):it=>block(below:18pt)[#text(size:21pt,weight:"bold")[#it.body]]
 #heading(level:1,numbering:none)[附录#h(1em)研究稿与验证材料]
 
-下列各稿随本讲义收入资料包的 #raw("proofs") 目录。各篇的坐标、尺度和记号分别约定。文件名后列出查阅正文所用结果的页次。
+下列各稿随本讲义收入资料包的 #raw("drafts") 目录。各篇的坐标、尺度和记号分别约定。文件名后列出查阅正文所用结果的页次。
 #let bib(n,f,b)=block(above:10pt,below:10pt,inset:(y:2.5pt))[#set par(leading:8.7pt,first-line-indent:0pt)
  #grid(columns:(26pt,1fr),[#text(fill:rgb("344991"))[[#n]]],[#text(size:11.25pt)[#raw(f)#h(1em)#b]])#label("source-"+str(n))]
 #bib(1,"polygon_notes.pdf")[端点配对、六边形八等分与离散群的局部替换，第 2–5、7–9 页。]
@@ -946,4 +946,4 @@ $ H_R (Q)=cal(R)(Q triangle P_R (Q triangle Q_*)). $
  #odd("Pattern")、#odd("Paint") 与 #odd("Matching")。半径递降与路径的构造分别见 #odd("Recursion")、#odd("FoldWord")，奇覆盖的选取见 #odd("OddSelection")。]
 #v(8pt)
 
-#minor[本文整理自研究稿《构造搜索正多边形等分优雅解》《正多边形等分问题-同调群构造与性质探索》及相关分支的讨论记录，第六、七章还结合了两段补充讨论。早期实例与构造参考了 dtq1997、kermanx 等人的公开项目，具体出处见各稿。目前对于同调部分的主要结果进行了 lean 形式化证明，完整内容的形式化仍待补充。]
+#minor[目前对于同调部分的主要结果进行了 lean 形式化证明，完整内容的形式化仍待补充。]

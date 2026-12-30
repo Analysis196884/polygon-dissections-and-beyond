@@ -69,4 +69,4 @@ typst compile notes.typ edited.pdf
 
 ## 范围
 
-proofs 目录保存 13 份研究稿，相关项目统一用公开账号 dtq1997 署名。旧稿记录了问题演进，后续稿解决了部分早期疑问。特别是 exchange_classes.pdf 中的平移同调不能判定形式交换等价性，补充结论见 lifting_obstruction.pdf 和 polygon_homology_scope.pdf。不同原稿的符号和坐标归一化各自独立。正文问题 5.3.3 所述的窄带消去问题仍然开放。
+drafts 目录保存 13 份研究稿，相关项目统一用公开账号 dtq1997 署名。旧稿记录了问题演进，后续稿解决了部分早期疑问。特别是 exchange_classes.pdf 中的平移同调不能判定形式交换等价性，补充结论见 lifting_obstruction.pdf 和 polygon_homology_scope.pdf。不同原稿的符号和坐标归一化各自独立。正文问题 5.3.3 所述的窄带消去问题仍然开放。
