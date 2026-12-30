@@ -58,7 +58,7 @@ h1{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weigh
 .menu-trigger .math-var{font-family:"Latin Modern Roman","LM Roman 10","EB Garamond","Libertinus Serif","Times New Roman",serif;font-style:italic;font-size:16px;font-weight:400;line-height:1;padding-right:2px;transform:translateY(-.5px)}
 .menu-trigger svg{width:11px;height:11px;transition:transform .16s ease;opacity:.75}
 .menu-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
-.menu-pop{position:absolute;right:0;top:calc(100% + 6px);min-width:96px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;box-shadow:0 8px 24px rgba(15,40,52,.12);padding:4px 0;z-index:20;display:flex;flex-direction:column}
+.menu-pop{position:absolute;right:0;top:calc(100% + 6px);min-width:96px;max-height:min(62vh,420px);overflow-y:auto;background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;box-shadow:0 8px 24px rgba(15,40,52,.12);padding:4px 0;z-index:20;display:flex;flex-direction:column}
 .menu-pop.left{left:0;right:auto;min-width:156px}
 .menu-pop.up{top:auto;bottom:calc(100% + 6px)}
 .menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:6px 13px;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink);text-align:left;white-space:nowrap;transition:background .12s,color .12s}
@@ -231,12 +231,15 @@ const CONSTRUCTIONS = (window.GALLERY_DATA && window.GALLERY_DATA.constructions)
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
 
-const CN_NUM = {
-  3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八',
-  9: '九', 10: '十', 11: '十一', 12: '十二', 14: '十四',
-};
+const CN_DIGIT = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function cnNum(n) {
+  if (n >= 1 && n <= 9) return CN_DIGIT[n];
+  if (n >= 10 && n < 20) return '十' + CN_DIGIT[n - 10];
+  if (n >= 20 && n < 100) return CN_DIGIT[Math.floor(n / 10)] + '十' + CN_DIGIT[n % 10];
+  return String(n);
+}
 function shortLabel(item) {
-  return `正${CN_NUM[item.n] || item.n}边形 · ${item.k} 等分`;
+  return `正${cnNum(item.n)}边形 · ${item.k} 等分`;
 }
 
 function mMul(m2, m1) {

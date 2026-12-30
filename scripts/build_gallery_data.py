@@ -37,7 +37,8 @@ INTRO_WARM = [
     "#cc4c37", "#f7c049", "#b34a61", "#e69445",
     "#d57d28", "#ed9594", "#f49873", "#f9d792",
 ]
-PENT_PAL = ["#027d79", "#f0b34c", "#5f9bc4", "#b34a61"]
+# Keep fresh, airy palette for trailing p5-4-2
+PENT_PAL = ["#138086", "#f2c166", "#4f7cac", "#e88766"]
 TP_COOL = [
     "#175f72", "#60aca1", "#2c74a1", "#9bd2ba", "#118574", "#85acdc",
     "#355497", "#65bbc9", "#345c74", "#a4dbd9", "#0b7c85", "#73b896",
@@ -1120,15 +1121,62 @@ def build_glide_items():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--config", type=Path, default=ROOT / "gallery_selection.json")
     args = parser.parse_args()
 
+    from build_studio_items import build_studio_entry, load_studio_data
+    helpers = {
+        "INTRO_COOL": INTRO_COOL,
+        "INTRO_WARM": INTRO_WARM,
+        "TP_COOL": TP_COOL,
+        "TP_WARM": TP_WARM,
+        "make_move": make_move,
+        "poly_to_d": poly_to_d,
+        "to_svg_mat": to_svg_mat,
+        "round_mat": round_mat,
+        "round_pt": round_pt,
+    }
+
+    if not args.config.exists():
+        raise FileNotFoundError(f"Missing gallery selection config: {args.config}")
+
+    # Build all base (verify/) items into a lookup map
+    base_pool = []
+    base_pool.extend(build_polygon_proofs_items())
+    base_pool.extend(build_two_positions_items())
+    base_pool.extend([build_fan_item(3, 3), build_fan_item(5, 3), build_fan_item(7, 3)])
+    base_pool.extend(build_glide_items())
+    base_pool.extend(build_pentagons())
+    base_by_id = {c["id"]: c for c in base_pool}
+
+    cfg = json.loads(args.config.read_text(encoding="utf-8"))
+    entries = cfg.get("items", [])
+    hd, rd = load_studio_data(ROOT)
     constructions = []
-    constructions.extend(build_polygon_proofs_items())
-    constructions.extend(build_two_positions_items())
-    constructions.extend([build_fan_item(3, 3), build_fan_item(5, 3), build_fan_item(7, 3)])
-    constructions.extend(build_glide_items())
-    # Keep only the second-to-last (5, 4) case (p5-4-2) and place it at the end
-    constructions.extend([c for c in build_pentagons() if c["id"] == "p5-4-2"])
+    seen_ids = set()
+    for entry in entries:
+        if not entry.get("enabled", True):
+            continue
+        if "kind" in entry:
+            item = build_studio_entry(entry, helpers, hd, rd)
+        else:
+            item_id = entry["id"]
+            if item_id not in base_by_id:
+                raise KeyError(
+                    f"Unknown base id {item_id!r} in {args.config.name}. "
+                    f"Available: {sorted(base_by_id.keys())}"
+                )
+            item = dict(base_by_id[item_id])
+            if "title" in entry:
+                item["title"] = entry["title"]
+            if "subtitle" in entry:
+                item["subtitle"] = entry["subtitle"]
+            if "category" in entry:
+                item["category"] = entry["category"]
+        if item["id"] in seen_ids:
+            raise ValueError(f"Duplicate item id {item['id']!r} in {args.config.name}")
+        seen_ids.add(item["id"])
+        constructions.append(item)
 
     for item in constructions:
         verify_item(item)

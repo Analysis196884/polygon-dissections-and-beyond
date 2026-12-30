@@ -1,0 +1,59 @@
+{
+  "_note": "画廊条目配置文件。顺序即展示顺序；enabled 设为 false 可暂时隐藏；删行或加行后执行 python3 scripts/build_gallery_data.py --check 即可重建 gallery_data.js。",
+  "items": [
+    { "id": "d12-16-D", "enabled": true },
+    { "id": "d12-16-C", "enabled": true },
+    { "id": "d12-16-B", "enabled": true },
+
+    { "id": "h6-8-H", "enabled": true },
+    { "id": "h6-8-lat-1-p0", "enabled": true },
+    { "id": "h6-8-lat-2-p0", "enabled": true },
+
+    { "id": "tp-12-18-even", "enabled": true },
+    { "id": "tp-12-20-five", "enabled": true },
+    { "id": "tp-12-36-seven", "enabled": true },
+    { "id": "tp-6-18-seven", "enabled": true },
+    { "kind": "fivefold_b", "id": "fivefold-10-10", "enabled": true, "title": "正十边形十等分 · 双块五重群", "subtitle": "F = H ⊔ HT · 两块合成一份" },
+
+    { "id": "fan-6-9", "enabled": true },
+    { "id": "fan-10-15", "enabled": true },
+    { "id": "fan-14-21", "enabled": true },
+
+    { "id": "glide-5-15-eq", "enabled": true },
+    { "id": "glide-5-60-eq2", "enabled": true },
+    { "id": "glide-7-21-eq", "enabled": true },
+    { "id": "glide-8-24-eq", "enabled": true },
+    { "id": "glide-9-27-short", "enabled": true },
+    { "id": "glide-9-27-flip", "enabled": true },
+
+    { "kind": "hex", "hid": 1, "id": "hex-6-24", "enabled": true, "title": "正六边形二十四等分 · 并列菱形", "subtitle": "4 边二十四等分" },
+    { "kind": "hex", "hid": 2, "id": "hex-6-12-rhomb", "enabled": true, "title": "正六边形十二等分 · 四菱合块", "subtitle": "4 边十二等分" },
+    { "kind": "hex", "hid": 212, "id": "hex-6-3-maze", "enabled": true, "title": "正六边形三等分 · 二十九边迷宫", "subtitle": "29 边锯齿三等分" },
+    { "kind": "hex", "hid": 5, "id": "hex-6-6-hook", "enabled": true, "title": "正六边形六等分 · 十二边弯钩", "subtitle": "12 边互锁弯钩" },
+    { "kind": "hex", "hid": 3, "id": "hex-6-8-y", "enabled": true, "title": "正六边形八等分 · Y 形三连块", "subtitle": "9 边 Y 形八等分" },
+    { "kind": "hex", "hid": 21, "id": "hex-6-12-bend", "enabled": true, "title": "正六边形十二等分 · 折臂风轮", "subtitle": "6 边折臂十二等分" },
+
+    { "kind": "flower", "n": 12, "word": "0000", "id": "flw-12-spiral", "enabled": true, "title": "正十二边形十二等分 · 单向螺旋" },
+    { "kind": "flower", "n": 12, "word": "0010", "id": "flw-12-mix", "enabled": true, "title": "正十二边形十二等分 · 菱形选路 0010" },
+    { "kind": "flower", "n": 13, "word": "01010", "id": "flw-13-zig", "enabled": true, "title": "正十三边形十三等分 · 交替折线" },
+
+    { "kind": "zipper", "n": 13, "angle": 108, "s": 1, "id": "zip-13-13", "enabled": true, "title": "正十三边形十三等分 · 单圈回文" },
+    { "kind": "zipper", "n": 17, "angle": 142, "s": 2, "id": "zip-17-68", "enabled": true, "title": "正十七边形六十八等分 · 双层回文" },
+    { "kind": "zipper", "n": 24, "angle": 0, "s": 1, "id": "zip-24-24", "enabled": true, "title": "正二十四边形二十四等分 · 回文旋轮" },
+
+    { "kind": "rep", "k": 0, "dep": 1, "id": "rep-hook-48", "enabled": true, "title": "正六边形四十八等分 · 弯钩自相似", "subtitle": "12 块 × 4 缩小副本" },
+    { "kind": "rep", "k": 1, "dep": 1, "id": "rep-corner-48", "enabled": true, "title": "正六边形四十八等分 · 曲尺自相似", "subtitle": "12 块 × 4 缩小副本" },
+    { "kind": "rep", "k": 2, "dep": 1, "id": "rep-fork-192", "enabled": true, "title": "正六边形一百九十二等分 · 分叉自相似", "subtitle": "12 块 × 16 缩小副本" },
+
+    { "kind": "rosette_unit", "n": 10, "half": 1, "t": 3, "id": "sr-unit-10-45", "enabled": true, "title": "正十边形四十五等分 · 三圈花结" },
+    { "kind": "rosette_unit", "n": 12, "half": 0, "t": 2, "id": "sr-unit-12-48", "enabled": true, "title": "正十二边形四十八等分 · 两圈花结" },
+    { "kind": "rosette_unit", "n": 14, "half": 1, "t": 3, "id": "sr-unit-14-63", "enabled": true, "title": "正十四边形六十三等分 · 三圈花结" },
+    { "kind": "rosette_unit", "n": 18, "half": 1, "t": 3, "id": "sr-unit-18-81", "enabled": true, "title": "正十八边形八十一等分 · 三圈花结" },
+    { "kind": "rosette_route", "n": 10, "half": 1, "t": 3, "rk": 17, "id": "sr-big-10-17", "enabled": true, "title": "正十边形五等分 · 17 号上螺旋", "subtitle": "第 17 号路线" },
+    { "kind": "rosette_route", "n": 10, "half": 1, "t": 3, "rk": 39, "id": "sr-big-10-39", "enabled": true, "title": "正十边形五等分 · 39 号下螺旋", "subtitle": "第 39 号路线（少 4 条边）" },
+    { "kind": "rosette_route", "n": 12, "half": 0, "t": 3, "rk": 17, "id": "sr-big-12-17", "enabled": true, "title": "正十二边形十二等分 · 17 号螺旋", "subtitle": "第 17 号路线" },
+    { "kind": "rosette_route", "n": 14, "half": 1, "t": 3, "rk": 7, "id": "sr-big-14-7", "enabled": true, "title": "正十四边形七等分 · 7 号路线", "subtitle": "第 7 号路线 · 37 条边" },
+
+    { "id": "p5-4-2", "enabled": true }
+  ]
+}
